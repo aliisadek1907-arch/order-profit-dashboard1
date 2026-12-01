@@ -1,0 +1,20 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 5 * * 1,4'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the database through the Supabase REST API
+        run: |
+          code=$(curl -sS -o body.txt -w '%{http_code}' \
+            -H 'apikey: sb_publishable_7hE8OVkAHiXMbxnPulU3rg_haOempwb' \
+            'https://kedmhpapipkcbvhlzdrg.supabase.co/rest/v1/woodex_data?select=user_id&limit=1')
+          echo "HTTP $code"
+          [ "$code" = "200" ]
